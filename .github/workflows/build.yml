@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: mvn -B package -f CombatLock/pom.xml
+      - run: mvn -B package -f SuperNPC/pom.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: |
+            CombatLock/target/CombatLock-1.0.jar
+            SuperNPC/target/SuperNPC-1.0.jar
