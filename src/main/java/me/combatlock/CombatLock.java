@@ -173,8 +173,15 @@ public class CombatLock extends JavaPlugin implements Listener {
     @EventHandler public void onDeath(PlayerDeathEvent e) { release(e.getEntity()); }
 
     @EventHandler public void onQuit(PlayerQuitEvent e) {
-        if (inCombat(e.getPlayer()) && getConfig().getBoolean("kill-on-logout")) e.getPlayer().setHealth(0);
-        release(e.getPlayer());
+        Player p = e.getPlayer();
+        if (inCombat(p) && e.getReason() != PlayerQuitEvent.QuitReason.KICKED) {
+            for (ItemStack item : p.getInventory().getContents()) {
+                if (item != null && !item.isEmpty()) p.getWorld().dropItemNaturally(p.getLocation(), item);
+            }
+            p.getInventory().clear();
+            p.setHealth(0);
+        }
+        release(p);
     }
 
     // ---------- wand and command ----------
