@@ -1,0 +1,12 @@
+name: CombatLock
+version: '1.0'
+main: me.combatlock.CombatLock
+api-version: '1.21.11'
+commands:
+  combat:
+    description: Combat zone editor
+    usage: /combat <edit|save|delete>
+    permission: combatlock.admin
+permissions:
+  combatlock.admin:
+    default: op
