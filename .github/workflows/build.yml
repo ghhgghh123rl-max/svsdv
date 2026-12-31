@@ -10,10 +10,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: mvn -B package -f CombatLock/pom.xml
-      - run: mvn -B package -f SuperNPC/pom.xml
       - uses: actions/upload-artifact@v4
         with:
-          name: plugins
-          path: |
-            CombatLock/target/CombatLock-1.0.jar
-            SuperNPC/target/SuperNPC-1.0.jar
+          name: CombatLock
+          path: CombatLock/target/CombatLock-1.0.jar
